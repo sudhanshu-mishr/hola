@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: node-bundled-app
+    env: node
+    buildCommand: |
+      cd frontend
+      npm install
+      npm run build
+      cd ../backend
+      npm install
+      npm run build || true
+    startCommand: node backend/index.js
